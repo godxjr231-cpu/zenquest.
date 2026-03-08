@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZenQuest - Mental Health</title>
+   <style>
+    :root {
+        --primary: #6C63FF;
+        --secondary: #4CAF50;
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    body { 
+        font-family: 'Segoe UI', sans-serif; 
+        background: var(--bg-gradient); 
+        color: white;
+        margin: 0;
+        height: 100vh;
+    }
+
+    .card { 
+        background: rgba(255, 255, 255, 0.95); 
+        padding: 25px; 
+        border-radius: 20px; 
+        width: 350px; 
+        margin: 20px auto; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+        color: #333; /* Dark text for readability on white cards */
+    }
+
+    .progress-bar { 
+        background: #eee; 
+        border-radius: 50px; 
+        height: 25px; 
+        overflow: hidden;
+    }
+
+    #fill { 
+        background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%); 
+        height: 100%; 
+        width: 20%; 
+        transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    }
+
+    .btn { 
+        background: var(--primary); 
+        color: white; 
+        border: none; 
+        padding: 12px 20px; 
+        border-radius: 50px; 
+        cursor: pointer; 
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn:hover { transform: scale(1.05); background: #5a52d5; }
+</style>
+</head>
+<body>
+
+    <div id="modal">
+        <div class="card">
+            <h2>How is your energy?</h2>
+            <button onclick="finishMood('Happy')" style="font-size:30px; background:none; border:none; cursor:pointer;">😊</button>
+            <button onclick="finishMood('Sad')" style="font-size:30px; background:none; border:none; cursor:pointer;">😐</button>
+            <button onclick="finishMood('Stressed')" style="font-size:30px; background:none; border:none; cursor:pointer;">😫</button>
+        </div>
+    </div>
+
+    <h1>ZenQuest Dashboard</h1>
+    <div class="card">
+    <h3>🏆 Campus Leaderboard</h3>
+    <ul style="list-style: none; padding: 0; text-align: left;">
+        <li>🥇 Rahul - 4500 XP</li>
+        <li>🥈 Sneha - 3200 XP</li>
+        <li>🥉 You - <span id="user-xp-rank">200</span> XP</li>
+    </ul>
+</div>
+
+    <div class="card">
+        <h3>Daily Goal Progress</h3>
+        <p>🔥 Current Streak: <span id="streak">1</span> Day</p>
+        <div class="progress-bar"><div id="fill"></div></div>
+        <p>Current XP: <span id="xp">200</span></p>
+    </div>
+
+    <div class="card">
+        <p>Quest: Drink Water</p>
+        <button class="task-btn btn">Complete +50 XP</button>
+    </div>
+<div class="card">
+    <h3>🌬️ 1-Minute Breathing Quest</h3>
+    <h1 id="timer">60</h1>
+    <button class="btn" id="startTimer">Start Session</button>
+</div>
+
+    <script>
+        // 1. Function for the Mood Buttons
+        function finishMood(mood) {
+            console.log("Clicked mood: " + mood);
+            document.getElementById('modal').style.display = 'none';
+            alert("Mood Logged! Let's start your " + mood + " day.");
+        }
+
+        // 2. Function for the XP Buttons
+        let xpCount = 200;
+        let progressWidth = 20;
+        
+        const allButtons = document.querySelectorAll('.task-btn');
+        const fillBar = document.getElementById('fill');
+        const xpText = document.getElementById('xp');
+
+        allButtons.forEach(btn => {
+            btn.onclick = function() {
+                xpCount += 50;
+                progressWidth += 20;
+                
+                // Update the screen
+                xpText.innerText = xpCount;
+                fillBar.style.width = progressWidth + "%";
+                
+                // Disable button
+                this.innerText = "Done! ✅";
+                this.style.background = "#888";
+                this.disabled = true;
+                // Initialize Streak
+let streakCount = 1;
+
+// Inside your task-btn.onclick function, add this logic:
+if (progressWidth >= 100) {
+    streakCount++;
+    document.getElementById('streak').innerText = streakCount;
+    alert("LEVEL UP! Your streak is now " + streakCount + " days!");
+let timeLeft = 60;
+let timerActive = false;
+
+document.getElementById('startTimer').onclick = function() {
+    if (timerActive) return; // Prevent double clicking
+    timerActive = true;
+    this.innerText = "Breathe In... Breathe Out...";
+    this.style.background = "#888";
+
+    let countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timer').innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Quest Complete! +100 XP");
+            xpCount += 100;
+            document.getElementById('xp').innerText = xpCount;
+            this.innerText = "Session Finished ✅";
+            timerActive = false;
+        }
+    }, 1000);
+};
+}
+            };
+        });
+    </script>
+
+</body>
+</html>
